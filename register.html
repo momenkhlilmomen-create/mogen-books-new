@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>إنشاء حساب — MOGEN Books</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="page-main">
+    <div class="container">
+      <div class="auth-shell card-elevated">
+        <h1 style="margin:0 0 6px;font-size:1.6rem;" data-i18n="registerTitle">إنشاء حساب جديد</h1>
+        <p style="margin:0 0 20px;color:var(--text-secondary);" data-i18n="registerSub">أنشئ حساب قارئ مجانيًا، ويمكنك التقديم كمؤلف لاحقًا من داخل حسابك.</p>
+
+        <form id="register-form" class="form-stack" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-name" data-i18n="fullNameLabel">الاسم الكامل</label>
+            <input id="reg-name" class="input" type="text" autocomplete="name" required minlength="2" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email" data-i18n="emailLabel">البريد الإلكتروني</label>
+            <input id="reg-email" class="input" type="email" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-password" data-i18n="passwordLabel">كلمة المرور</label>
+            <input id="reg-password" class="input" type="password" autocomplete="new-password" required minlength="6" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm" data-i18n="confirmPasswordLabel">تأكيد كلمة المرور</label>
+            <input id="reg-confirm" class="input" type="password" autocomplete="new-password" required minlength="6" />
+          </div>
+          <label class="checkbox-row">
+            <input id="reg-terms" type="checkbox" required />
+            <span>
+              <span data-i18n="agreeTermsLabel">أوافق على الشروط والأحكام وسياسة الخصوصية</span>
+              (<a href="./terms.html" target="_blank" data-i18n="footerTerms">الشروط والأحكام</a> • <a href="./privacy.html" target="_blank" data-i18n="footerPrivacy">سياسة الخصوصية</a>)
+            </span>
+          </label>
+          <div id="reg-feedback" class="alert" hidden></div>
+          <button type="submit" id="reg-submit" class="btn btn-primary btn-block" data-i18n="registerBtn">إنشاء الحساب</button>
+        </form>
+
+        <p style="margin:18px 0 0;color:var(--text-secondary);font-size:0.92rem;">
+          <span data-i18n="hasAccountPrompt">لديك حساب بالفعل؟</span>
+          <a href="./login.html" data-i18n="navLogin">تسجيل الدخول</a>
+        </p>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="./js/pages/register.js"></script>
+</body>
+</html>

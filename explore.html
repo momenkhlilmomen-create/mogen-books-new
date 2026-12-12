@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>استكشاف الكتب — MOGEN Books</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="page-main">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title" data-i18n="exploreTitle">استكشاف الكتب</h1>
+          <p class="section-subtitle" data-i18n="exploreSub">ابحث وصفّ الكتب حسب التصنيف والسعر والتقييم.</p>
+        </div>
+        <span id="explore-count" class="badge badge-blue"></span>
+      </div>
+
+      <section class="card" style="margin-bottom:24px;">
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label class="form-label" for="filter-q" data-i18n="searchLabel">بحث</label>
+            <input id="filter-q" class="input" type="search" data-i18n-placeholder="heroSearchPlaceholder" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-category" data-i18n="categoryLabel">التصنيف</label>
+            <select id="filter-category" class="input"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-price" data-i18n="priceFilterLabel">السعر</label>
+            <select id="filter-price" class="input">
+              <option value="all" data-i18n="priceAll">الكل</option>
+              <option value="free" data-i18n="priceFree">مجاني فقط</option>
+              <option value="paid" data-i18n="pricePaid">مدفوع فقط</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-max-price" data-i18n="maxPriceLabel">الحد الأقصى (USD)</label>
+            <input id="filter-max-price" class="input" type="number" min="0" step="1" placeholder="50" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-min-rating" data-i18n="minRatingLabel">أقل تقييم</label>
+            <select id="filter-min-rating" class="input">
+              <option value="0" data-i18n="ratingAny">أي تقييم</option>
+              <option value="4">4 ★ +</option>
+              <option value="3">3 ★ +</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-sort" data-i18n="sortLabel">ترتيب حسب</label>
+            <select id="filter-sort" class="input">
+              <option value="newest" data-i18n="sortNewest">الأحدث</option>
+              <option value="rating" data-i18n="sortHighestRated">الأعلى تقييمًا</option>
+              <option value="price-asc" data-i18n="sortPriceAsc">السعر: من الأقل للأعلى</option>
+              <option value="price-desc" data-i18n="sortPriceDesc">السعر: من الأعلى للأقل</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="button" id="filter-reset" class="btn btn-sm btn-secondary" data-i18n="cancelLabel">إعادة ضبط</button>
+        </div>
+      </section>
+
+      <div id="explore-results"><div class="loading-box"><span class="spinner"></span><span data-i18n="loading">جاري التحميل...</span></div></div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="./js/pages/explore.js"></script>
+</body>
+</html>

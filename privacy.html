@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>سياسة الخصوصية — MOGEN Books</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="page-main">
+    <div class="container" style="max-width:860px;">
+      <div class="card-elevated" data-lang-block="ar">
+        <h1 style="margin-top:0;">سياسة الخصوصية</h1>
+        <p style="color:var(--text-secondary);">تحترم منصة MOGEN Books خصوصية القراء والمؤلفين:</p>
+        <ul style="color:var(--text-secondary);">
+          <li>البيانات المخزنة: الاسم، البريد الإلكتروني، دور الحساب، تفضيلات اللغة، المفضلة، التقييمات، وطلبات التأليف أو الكتب التي ترسلها.</li>
+          <li>كلمات المرور: تُدار بالكامل عبر Firebase Authentication ولا تُحفظ في قاعدة بيانات التطبيق أو متصفح الآخرين.</li>
+          <li>بيانات الدفع: لا يتم تخزين أرقام البطاقات البنكية داخل Firestore.</li>
+          <li>الحماية: لا تُعرض بيانات حسابك الخاصة للمستخدمين الآخرين، وتُحمى صلاحياتك بقواعد أمان Firestore.</li>
+        </ul>
+      </div>
+      <div class="card-elevated" data-lang-block="en" hidden>
+        <h1 style="margin-top:0;">Privacy Policy</h1>
+        <p style="color:var(--text-secondary);">MOGEN Books respects your privacy:</p>
+        <ul style="color:var(--text-secondary);">
+          <li>Data collected: Name, email address, account role, language preference, favorites, reviews, and any author/book submissions you send.</li>
+          <li>Passwords: Managed exclusively by Firebase Authentication and never stored in Firestore.</li>
+          <li>Payment details: Card details are never stored in Firestore.</li>
+          <li>Access control: Private profile records are protected by Firestore Security Rules.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="./js/pages/static.js"></script>
+</body>
+</html>
