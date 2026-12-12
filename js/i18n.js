@@ -1,0 +1,417 @@
+const LANG_KEY = "mogen_lang";
+
+export const TRANSLATIONS = {
+  ar: {
+    brandName: "MOGEN Books",
+    tagline: "Think Beyond. Create More.",
+    switchLang: "EN",
+    switchLangLabel: "Switch to English",
+    setupBannerTitle: "المنصة بانتظار ربط مشروع Firebase الجديد:",
+    setupBannerBody: "أضف إعدادات مشروعك الجديد في js/firebase-config.js لتفعيل الحسابات وقاعدة البيانات.",
+    navHome: "الرئيسية",
+    navExplore: "استكشف الكتب",
+    navAuthors: "المؤلفون",
+    navApplyAuthor: "انضم كمؤلف",
+    navAbout: "من نحن",
+    navContact: "اتصل بنا",
+    navLogin: "تسجيل الدخول",
+    navRegister: "إنشاء حساب",
+    navLibrary: "مكتبتي",
+    navFavorites: "المفضلة",
+    navReviews: "مراجعاتي",
+    navDashboard: "لوحة المؤلف",
+    navUploadBook: "رفع كتاب",
+    navAdmin: "لوحة الإدارة",
+    navLogout: "تسجيل الخروج",
+    menuOpen: "فتح القائمة",
+    footerDesc: "منصة عالمية لاكتشاف وشراء ونشر الكتب الإلكترونية، تجمع القراء والمؤلفين في تجربة احترافية حديثة.",
+    footerPlatform: "المنصة",
+    footerAccount: "الحساب والنشر",
+    footerLegal: "معلومات وسياسات",
+    footerTerms: "الشروط والأحكام",
+    footerPrivacy: "سياسة الخصوصية",
+    footerRights: "جميع الحقوق محفوظة لـ MOGEN Books",
+    heroKicker: "منصة عالمية للنشر الإلكتروني • USD",
+    heroTitle: "اكتشف كتبًا تصنع الفرق، وانشر إبداعك للعالم.",
+    heroSubtitle: "منصة MOGEN Books تجمع القراء الباحثين عن المعرفة والمؤلفين الطموحين في مساحة رقمية آمنة وسريعة.",
+    heroSearchPlaceholder: "ابحث بعنوان الكتاب أو اسم المؤلف...",
+    heroSearchBtn: "ابحث الآن",
+    heroBrowseBtn: "استكشف المكتبة",
+    heroAuthorBtn: "انضم كمؤلف",
+    statCurrency: "العملة الأساسية",
+    statSplit: "حصة المؤلف",
+    statStorage: "تخزين الملفات",
+    statPayments: "بوابة الدفع",
+    statPendingSetup: "قيد التجهيز",
+    secCategories: "التصنيفات",
+    secCategoriesSub: "تصفح الكتب حسب المجال",
+    secLatest: "أحدث الكتب المعتمدة",
+    secLatestSub: "الكتب المنشورة فعليًا بعد مراجعة الإدارة",
+    secFeatured: "كتب مختارة",
+    secFeaturedSub: "أعلى الكتب تقييمًا أو اختيارات المنصة",
+    secTopSelling: "الأكثر قراءة ومبيعًا",
+    secTopSellingSub: "يعتمد الترتيب على المبيعات الفعلية المؤكدة فقط",
+    secTopSellingEmpty: "لا توجد بيانات مبيعات فعلية بعد؛ سيظهر هذا القسم تلقائيًا فور تفعيل الدفع وتأكيد أولى المبيعات.",
+    secAuthors: "مؤلفون مميزون",
+    secAuthorsSub: "كتّاب منشورون على MOGEN Books",
+    ctaAuthorTitle: "هل لديك كتاب إلكتروني جاهز للنشر؟",
+    ctaAuthorDesc: "قدّم طلبك للحصول على حساب مؤلف، واحصل على 80% من صافي قيمة كل عملية بيع عند تفعيل الدفع الحقيقي.",
+    ctaAuthorBtn: "قدّم كمؤلف الآن",
+    freeLabel: "مجاني",
+    viewDetails: "عرض التفاصيل",
+    noBooksYetTitle: "لا توجد كتب معتمدة منشورة حتى الآن",
+    noBooksYetDesc: "نحافظ على مصداقية المنصة ولا نعرض كتبًا وهمية. بعد ربط قاعدة البيانات واعتماد أول الكتب من الإدارة، ستظهر هنا مباشرة.",
+    noCategoriesYet: "لم تُضف تصنيفات بعد في قاعدة البيانات.",
+    noAuthorsYet: "سيظهر المؤلفون المميزون فور اعتماد ملفاتهم وكتبهم.",
+    loading: "جاري التحميل...",
+    firebaseRequiredMsg: "يتطلب تنفيذ هذه العملية ربط مشروع Firebase الجديد أولًا في ملف js/firebase-config.js.",
+    authRequiredMsg: "يرجى تسجيل الدخول أولًا للمتابعة.",
+    disabledAccountMsg: "تم تعطيل هذا الحساب من قبل الإدارة. تواصل معنا للاستفسار.",
+    roleReader: "قارئ",
+    roleAuthor: "مؤلف",
+    roleAdmin: "مدير",
+    statusPending: "قيد المراجعة",
+    statusApproved: "مقبول",
+    statusRejected: "مرفوض",
+    statusOpen: "مفتوح",
+    statusResolved: "تمت المعالجة",
+    statusDismissed: "مرفوض/مغلق",
+    loginTitle: "تسجيل الدخول",
+    loginSub: "ادخل إلى حسابك لمتابعة مكتبتك وتقييماتك أو إدارة كتبك.",
+    emailLabel: "البريد الإلكتروني",
+    passwordLabel: "كلمة المرور",
+    rememberMe: "تذكرني على هذا الجهاز",
+    forgotPasswordBtn: "نسيت كلمة المرور؟",
+    sendResetBtn: "إرسال رابط استعادة كلمة المرور",
+    resetSentMsg: "إذا كان البريد مسجلًا، فقد أرسلنا رابط إعادة تعيين كلمة المرور.",
+    loginBtn: "دخول",
+    noAccountPrompt: "ليس لديك حساب بعد؟",
+    registerTitle: "إنشاء حساب جديد",
+    registerSub: "أنشئ حساب قارئ مجانيًا، ويمكنك التقديم كمؤلف لاحقًا من داخل حسابك.",
+    fullNameLabel: "الاسم الكامل",
+    confirmPasswordLabel: "تأكيد كلمة المرور",
+    agreeTermsLabel: "أوافق على الشروط والأحكام وسياسة الخصوصية",
+    registerBtn: "إنشاء الحساب",
+    hasAccountPrompt: "لديك حساب بالفعل؟",
+    exploreTitle: "استكشاف الكتب",
+    exploreSub: "ابحث وصفّ الكتب حسب التصنيف والسعر والتقييم.",
+    searchLabel: "بحث",
+    categoryLabel: "التصنيف",
+    allCategories: "كل التصنيفات",
+    priceFilterLabel: "السعر",
+    priceAll: "الكل",
+    priceFree: "مجاني فقط",
+    pricePaid: "مدفوع فقط",
+    maxPriceLabel: "الحد الأقصى (USD)",
+    minRatingLabel: "أقل تقييم",
+    ratingAny: "أي تقييم",
+    sortLabel: "ترتيب حسب",
+    sortNewest: "الأحدث",
+    sortHighestRated: "الأعلى تقييمًا",
+    sortPriceAsc: "السعر: من الأقل للأعلى",
+    sortPriceDesc: "السعر: من الأعلى للأقل",
+    resultsCount: "عدد النتائج: {count}",
+    bookDetailsTitle: "تفاصيل الكتاب",
+    bookNotFound: "لم نتمكن من العثور على هذا الكتاب أو أنه غير متاح للعرض العام.",
+    byAuthor: "تأليف",
+    publishedOn: "تاريخ النشر",
+    reviewsCountLabel: "مراجعة",
+    addToFavorites: "أضف للمفضلة",
+    removeFromFavorites: "إزالة من المفضلة",
+    buyNowBtn: "شراء الكتاب ({price})",
+    ownedBadge: "مملوك في مكتبتك",
+    paymentsDisabledNotice: "الدفع الإلكتروني غير مفعّل بعد: لا يتم تسجيل أي عمليات شراء قبل ربط بوابة دفع حقيقية وتأكيد الدفع من الخادم.",
+    storageNoticeShort: "خدمة رفع/تحميل الملفات غير مفعّلة حاليًا في الإعدادات (تتطلب تفعيل التخزين).",
+    writeReviewTitle: "أضف تقييمك ومراجعتك",
+    ratingLabel: "التقييم (1 إلى 5 نجوم)",
+    commentLabel: "رأيك في الكتاب",
+    submitReviewBtn: "نشر المراجعة",
+    reportBtn: "إبلاغ عن مخالفة",
+    reportPrompt: "سبب الإبلاغ عن هذه المراجعة:",
+    similarBooksTitle: "كتب مشابهة",
+    applyAuthorTitle: "التقديم للحصول على حساب مؤلف",
+    applyAuthorSub: "أرسل طلبك لمراجعة الإدارة. بعد القبول تُفعّل لك لوحة المؤلف.",
+    bioLabel: "نبذة شخصية عنك وخبراتك في الكتابة",
+    portfolioLabel: "رابط أعمال سابقة (اختياري)",
+    submitApplicationBtn: "إرسال الطلب",
+    dashboardTitle: "لوحة تحكم المؤلف",
+    dashboardSub: "تابع كتبك وحالة مراجعتها وإحصائيات المبيعات الحقيقية.",
+    uploadBookTitle: "إضافة / رفع كتاب جديد",
+    uploadBookSub: "أدخل بيانات الكتاب بدقة. يراجع المدير كل كتاب قبل نشره.",
+    bookTitleLabel: "عنوان الكتاب",
+    bookDescLabel: "وصف تفصيلي للكتاب",
+    bookPriceLabel: "السعر بالدولار الأمريكي (USD)",
+    coverFileLabel: "صورة الغلاف (JPG / PNG / WebP — حتى 5MB)",
+    pdfFileLabel: "ملف الكتاب (PDF — حتى 50MB)",
+    previewBookBtn: "معاينة قبل الإرسال",
+    submitBookBtn: "إرسال للمراجعة",
+    libraryTitle: "مكتبتي وسجل الطلبات",
+    librarySub: "تظهر هنا الكتب التي اشتريتها فعليًا بعد تأكيد الدفع.",
+    favoritesTitle: "الكتب المفضلة",
+    favoritesSub: "الكتب التي حفظتها للعودة إليها لاحقًا.",
+    reviewsPageTitle: "مراجعاتي",
+    reviewsPageSub: "التقييمات والمراجعات التي كتبتها للكتب.",
+    adminTitle: "لوحة تحكم الإدارة",
+    adminSub: "مراجعة طلبات المؤلفين والكتب، إدارة التصنيفات، المستخدمين، البلاغات، وإعدادات المنصة.",
+    adminDeniedTitle: "وصول محصور بالإدارة",
+    adminDeniedDesc: "هذه اللوحة محمية بصلاحيات المدير عبر معرّف المستخدم (UID) في قاعدة البيانات وقواعد الأمان.",
+    aboutTitle: "عن منصة MOGEN Books",
+    contactTitle: "اتصل بنا",
+    termsTitle: "الشروط والأحكام",
+    privacyTitle: "سياسة الخصوصية",
+    notFoundTitle: "404 — الصفحة غير موجودة",
+    notFoundDesc: "الرابط الذي طلبته غير متاح أو تم نقله.",
+    backHome: "العودة للرئيسية",
+    saveChanges: "حفظ التغييرات",
+    deleteLabel: "حذف",
+    editLabel: "تعديل",
+    approveLabel: "قبول",
+    rejectLabel: "رفض",
+    cancelLabel: "إلغاء",
+    confirmLabel: "تأكيد"
+  },
+  en: {
+    brandName: "MOGEN Books",
+    tagline: "Think Beyond. Create More.",
+    switchLang: "AR",
+    switchLangLabel: "التبديل إلى العربية",
+    setupBannerTitle: "New Firebase setup pending:",
+    setupBannerBody: "Add your new Firebase project config in js/firebase-config.js to enable accounts and database.",
+    navHome: "Home",
+    navExplore: "Explore",
+    navAuthors: "Authors",
+    navApplyAuthor: "Become an Author",
+    navAbout: "About",
+    navContact: "Contact",
+    navLogin: "Sign In",
+    navRegister: "Sign Up",
+    navLibrary: "My Library",
+    navFavorites: "Favorites",
+    navReviews: "My Reviews",
+    navDashboard: "Author Dashboard",
+    navUploadBook: "Upload Book",
+    navAdmin: "Admin Panel",
+    navLogout: "Sign Out",
+    menuOpen: "Open menu",
+    footerDesc: "A global digital publishing marketplace connecting readers and authors in a fast, secure reading experience.",
+    footerPlatform: "Platform",
+    footerAccount: "Accounts & Publishing",
+    footerLegal: "Policies & Info",
+    footerTerms: "Terms & Conditions",
+    footerPrivacy: "Privacy Policy",
+    footerRights: "All rights reserved to MOGEN Books",
+    heroKicker: "Global Digital Publishing • USD",
+    heroTitle: "Discover books that elevate your mind. Publish to the world.",
+    heroSubtitle: "MOGEN Books brings curious readers and independent authors together in a fast, trustworthy ebook marketplace.",
+    heroSearchPlaceholder: "Search by book title or author...",
+    heroSearchBtn: "Search",
+    heroBrowseBtn: "Explore Catalog",
+    heroAuthorBtn: "Become an Author",
+    statCurrency: "Primary Currency",
+    statSplit: "Author Share",
+    statStorage: "File Storage",
+    statPayments: "Payment Gateway",
+    statPendingSetup: "Pending Setup",
+    secCategories: "Categories",
+    secCategoriesSub: "Browse books by topic",
+    secLatest: "Latest Approved Books",
+    secLatestSub: "Verified publications approved by our editorial admins",
+    secFeatured: "Featured Books",
+    secFeaturedSub: "Top-rated titles and curated picks",
+    secTopSelling: "Most Read & Best Selling",
+    secTopSellingSub: "Ranked strictly from confirmed real transactions",
+    secTopSellingEmpty: "No confirmed sales data yet. This section unlocks automatically once real payments are enabled.",
+    secAuthors: "Featured Authors",
+    secAuthorsSub: "Published writers on MOGEN Books",
+    ctaAuthorTitle: "Ready to publish your ebook globally?",
+    ctaAuthorDesc: "Apply for an author account and earn 80% net revenue on every confirmed sale once payments are enabled.",
+    ctaAuthorBtn: "Apply as Author",
+    freeLabel: "Free",
+    viewDetails: "View Details",
+    noBooksYetTitle: "No approved books published yet",
+    noBooksYetDesc: "We never show fake books as real inventory. Once your Firebase database is linked and books are approved, they appear here.",
+    noCategoriesYet: "No categories added to the database yet.",
+    noAuthorsYet: "Featured authors will appear here once profiles and books are approved.",
+    loading: "Loading...",
+    firebaseRequiredMsg: "Please connect your new Firebase project in js/firebase-config.js before performing this action.",
+    authRequiredMsg: "Please sign in first to continue.",
+    disabledAccountMsg: "This account has been disabled by an administrator.",
+    roleReader: "Reader",
+    roleAuthor: "Author",
+    roleAdmin: "Admin",
+    statusPending: "Pending Review",
+    statusApproved: "Approved",
+    statusRejected: "Rejected",
+    statusOpen: "Open",
+    statusResolved: "Resolved",
+    statusDismissed: "Dismissed",
+    loginTitle: "Sign In",
+    loginSub: "Access your library, favorites, reviews, or author dashboard.",
+    emailLabel: "Email Address",
+    passwordLabel: "Password",
+    rememberMe: "Keep me signed in on this device",
+    forgotPasswordBtn: "Forgot password?",
+    sendResetBtn: "Send password reset email",
+    resetSentMsg: "If that email is registered, a password reset link has been sent.",
+    loginBtn: "Sign In",
+    noAccountPrompt: "Don't have an account?",
+    registerTitle: "Create Account",
+    registerSub: "Create a free reader account. You can apply for author publishing later.",
+    fullNameLabel: "Full Name",
+    confirmPasswordLabel: "Confirm Password",
+    agreeTermsLabel: "I agree to the Terms & Conditions and Privacy Policy",
+    registerBtn: "Create Account",
+    hasAccountPrompt: "Already have an account?",
+    exploreTitle: "Explore Books",
+    exploreSub: "Search and filter by category, USD price, and rating.",
+    searchLabel: "Search",
+    categoryLabel: "Category",
+    allCategories: "All Categories",
+    priceFilterLabel: "Price",
+    priceAll: "All",
+    priceFree: "Free Only",
+    pricePaid: "Paid Only",
+    maxPriceLabel: "Max Price (USD)",
+    minRatingLabel: "Minimum Rating",
+    ratingAny: "Any Rating",
+    sortLabel: "Sort By",
+    sortNewest: "Newest",
+    sortHighestRated: "Highest Rated",
+    sortPriceAsc: "Price: Low to High",
+    sortPriceDesc: "Price: High to Low",
+    resultsCount: "Results: {count}",
+    bookDetailsTitle: "Book Details",
+    bookNotFound: "Book not found or not available publicly.",
+    byAuthor: "By",
+    publishedOn: "Published",
+    reviewsCountLabel: "reviews",
+    addToFavorites: "Add to Favorites",
+    removeFromFavorites: "Remove from Favorites",
+    buyNowBtn: "Buy Book ({price})",
+    ownedBadge: "In Your Library",
+    paymentsDisabledNotice: "Payments not enabled yet: no purchases are recorded until a real payment gateway with server confirmation is connected.",
+    storageNoticeShort: "File storage is not enabled yet (requires storage provisioning).",
+    writeReviewTitle: "Write a Review",
+    ratingLabel: "Rating (1 to 5 stars)",
+    commentLabel: "Your review",
+    submitReviewBtn: "Publish Review",
+    reportBtn: "Report",
+    reportPrompt: "Reason for reporting this review:",
+    similarBooksTitle: "Similar Books",
+    applyAuthorTitle: "Apply for Author Account",
+    applyAuthorSub: "Submit your application for admin review to unlock publishing tools.",
+    bioLabel: "Author Bio & Background",
+    portfolioLabel: "Previous Work Link (Optional)",
+    submitApplicationBtn: "Submit Application",
+    dashboardTitle: "Author Dashboard",
+    dashboardSub: "Track your books, review decisions, and verified sales earnings.",
+    uploadBookTitle: "Submit / Upload New Book",
+    uploadBookSub: "Enter complete details. Every submission is reviewed by an admin before publishing.",
+    bookTitleLabel: "Book Title",
+    bookDescLabel: "Detailed Description",
+    bookPriceLabel: "Price (USD)",
+    coverFileLabel: "Cover Image (JPG / PNG / WebP — max 5MB)",
+    pdfFileLabel: "Book PDF (max 50MB)",
+    previewBookBtn: "Preview Before Submit",
+    submitBookBtn: "Submit for Review",
+    libraryTitle: "My Library & Orders",
+    librarySub: "Purchased books appear here strictly after confirmed payment.",
+    favoritesTitle: "Favorite Books",
+    favoritesSub: "Books you saved for later.",
+    reviewsPageTitle: "My Reviews",
+    reviewsPageSub: "Ratings and reviews you submitted.",
+    adminTitle: "Admin Control Center",
+    adminSub: "Review authors and books, manage categories, users, reports, and platform settings.",
+    adminDeniedTitle: "Admin Access Restricted",
+    adminDeniedDesc: "This panel is protected by UID-verified permissions in Firestore and security rules.",
+    aboutTitle: "About MOGEN Books",
+    contactTitle: "Contact Us",
+    termsTitle: "Terms & Conditions",
+    privacyTitle: "Privacy Policy",
+    notFoundTitle: "404 — Page Not Found",
+    notFoundDesc: "The page you requested could not be found.",
+    backHome: "Back to Home",
+    saveChanges: "Save Changes",
+    deleteLabel: "Delete",
+    editLabel: "Edit",
+    approveLabel: "Approve",
+    rejectLabel: "Reject",
+    cancelLabel: "Cancel",
+    confirmLabel: "Confirm"
+  }
+};
+
+export function getLang() {
+  const saved = localStorage.getItem(LANG_KEY);
+  return saved === "en" ? "en" : "ar";
+}
+
+export function setLang(lang) {
+  const next = lang === "en" ? "en" : "ar";
+  localStorage.setItem(LANG_KEY, next);
+  applyDocumentLanguage(next);
+  return next;
+}
+
+export function applyDocumentLanguage(lang = getLang()) {
+  const html = document.documentElement;
+  html.lang = lang;
+  html.dir = lang === "en" ? "ltr" : "rtl";
+}
+
+export function t(key, vars = {}) {
+  const lang = getLang();
+  const dict = TRANSLATIONS[lang] || TRANSLATIONS.ar;
+  let str = dict[key] ?? TRANSLATIONS.ar[key] ?? key;
+  for (const [k, v] of Object.entries(vars)) {
+    str = str.replaceAll(`{${k}}`, String(v ?? ""));
+  }
+  return str;
+}
+
+export function applyTranslations(root = document) {
+  applyDocumentLanguage(getLang());
+  root.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (key) el.textContent = t(key);
+  });
+  root.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (key) el.setAttribute("placeholder", t(key));
+  });
+  root.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria");
+    if (key) el.setAttribute("aria-label", t(key));
+  });
+}
+
+export function formatUSD(amount) {
+  const num = Number(amount);
+  if (!Number.isFinite(num) || num <= 0) {
+    return t("freeLabel");
+  }
+  return `$${num.toFixed(2)} USD`;
+}
+
+export function formatDate(value) {
+  if (!value) return "—";
+  let date = value;
+  if (typeof value?.toDate === "function") date = value.toDate();
+  else if (typeof value?.seconds === "number") date = new Date(value.seconds * 1000);
+  else if (!(value instanceof Date)) date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return new Intl.DateTimeFormat(getLang() === "en" ? "en-US" : "ar-EG", {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  }).format(date);
+}
+
+export function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}

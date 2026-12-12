@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسجيل الدخول — MOGEN Books</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="page-main">
+    <div class="container">
+      <div class="auth-shell card-elevated">
+        <h1 style="margin:0 0 6px;font-size:1.6rem;" data-i18n="loginTitle">تسجيل الدخول</h1>
+        <p style="margin:0 0 20px;color:var(--text-secondary);" data-i18n="loginSub">ادخل إلى حسابك لمتابعة مكتبتك وتقييماتك أو إدارة كتبك.</p>
+
+        <form id="login-form" class="form-stack">
+          <div class="form-group">
+            <label class="form-label" for="login-email" data-i18n="emailLabel">البريد الإلكتروني</label>
+            <input id="login-email" class="input" type="email" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password" data-i18n="passwordLabel">كلمة المرور</label>
+            <input id="login-password" class="input" type="password" autocomplete="current-password" required />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label class="checkbox-row">
+              <input id="login-remember" type="checkbox" checked />
+              <span data-i18n="rememberMe">تذكرني على هذا الجهاز</span>
+            </label>
+            <button type="button" id="toggle-reset-btn" class="btn btn-sm btn-secondary" data-i18n="forgotPasswordBtn">نسيت كلمة المرور؟</button>
+          </div>
+          <div id="login-feedback" class="alert" hidden></div>
+          <button type="submit" id="login-submit" class="btn btn-primary btn-block" data-i18n="loginBtn">دخول</button>
+        </form>
+
+        <div id="reset-box" hidden style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+          <div class="form-stack">
+            <div class="form-group">
+              <label class="form-label" for="reset-email" data-i18n="emailLabel">البريد الإلكتروني</label>
+              <input id="reset-email" class="input" type="email" />
+            </div>
+            <button type="button" id="reset-submit-btn" class="btn btn-outline" data-i18n="sendResetBtn">إرسال رابط استعادة كلمة المرور</button>
+          </div>
+        </div>
+
+        <p style="margin:18px 0 0;color:var(--text-secondary);font-size:0.92rem;">
+          <span data-i18n="noAccountPrompt">ليس لديك حساب بعد؟</span>
+          <a href="./register.html" data-i18n="navRegister">إنشاء حساب</a>
+        </p>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="./js/pages/login.js"></script>
+</body>
+</html>

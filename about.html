@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>من نحن — MOGEN Books</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="page-main">
+    <div class="container" style="max-width:860px;">
+      <div class="card-elevated" data-lang-block="ar">
+        <span class="badge badge-blue" style="margin-bottom:10px;">MOGEN Books • Think Beyond. Create More.</span>
+        <h1 style="margin:0 0 12px;">من نحن</h1>
+        <p style="color:var(--text-secondary);">MOGEN Books منصة عالمية للنشر الإلكتروني تجمع القراء والمؤلفين في مكان واحد. تبدأ المنصة باللغة العربية مع دعم كامل للإنجليزية، وتعتمد الدولار الأمريكي (USD) كعملة عرض أساسية.</p>
+        <h3>نموذج العوائد العادل (80% / 20%)</h3>
+        <p style="color:var(--text-secondary);">يحصل المؤلف على 80% من صافي قيمة كل عملية بيع مؤكدة، مقابل 20% للمنصة. لا يتم تسجيل أي عملية بيع أو ربح إلا بعد ربط بوابة دفع حقيقية وتأكيد الدفع من الخادم.</p>
+        <h3 id="setup">حالة التفعيل والربط</h3>
+        <ul style="color:var(--text-secondary);">
+          <li>المصادقة وقاعدة البيانات: Firebase Authentication + Cloud Firestore مع قواعد أمان صارمة.</li>
+          <li>تخزين الملفات (PDF والأغلفة): جاهز مع فحص نوع وحجم الملف، وينتظر تفعيل خدمة التخزين.</li>
+          <li>الدفع الإلكتروني: جاهز هيكليًا بنسبة 80/20، وينتظر ربط مزود دفع حقيقي.</li>
+        </ul>
+      </div>
+
+      <div class="card-elevated" data-lang-block="en" hidden>
+        <span class="badge badge-blue" style="margin-bottom:10px;">MOGEN Books • Think Beyond. Create More.</span>
+        <h1 style="margin:0 0 12px;">About MOGEN Books</h1>
+        <p style="color:var(--text-secondary);">MOGEN Books is a global digital publishing platform connecting readers and authors in a unified Arabic (RTL) and English (LTR) experience priced in USD.</p>
+        <h3>Author-First Revenue Split (80% / 20%)</h3>
+        <p style="color:var(--text-secondary);">Authors keep 80% of confirmed net sales, while 20% supports platform operations. No sales or earnings are recorded without verified server-side payment confirmation.</p>
+        <h3>Platform Activation Status</h3>
+        <ul style="color:var(--text-secondary);">
+          <li>Authentication & Database: Firebase Authentication + Cloud Firestore with strict UID-based security rules.</li>
+          <li>File Storage (Covers & PDFs): Client-side validation and adapter ready; awaiting storage activation.</li>
+          <li>Payments: 80/20 split engine ready; awaiting real payment provider integration.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script type="module" src="./js/pages/static.js"></script>
+</body>
+</html>

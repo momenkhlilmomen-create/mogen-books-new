@@ -1,0 +1,213 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active != false;
+    }
+
+    function isActiveUser() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.disabled != true;
+    }
+
+    function isAuthor() {
+      return isActiveUser()
+        && (
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'author'
+          || isAdmin()
+        );
+    }
+
+    // Read-only from client; manage admin UIDs strictly via Firebase Console / Admin SDK.
+    match /admins/{uid} {
+      allow get: if isSignedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    match /users/{uid} {
+      allow get: if (isSignedIn() && request.auth.uid == uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == 'reader'
+        && request.resource.data.disabled == false
+        && request.resource.data.email is string
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.keys().hasOnly([
+          'name', 'email', 'role', 'disabled', 'bio', 'website', 'createdAt', 'updatedAt'
+        ]);
+      allow update: if (
+        isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'bio', 'website', 'updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+      ) || (
+        isAdmin()
+        && request.resource.data.role in ['reader', 'author']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'disabled', 'updatedAt'])
+      );
+      allow delete: if false;
+    }
+
+    match /authors/{uid} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /authorApplications/{uid} {
+      allow get: if (isSignedIn() && request.auth.uid == uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isActiveUser()
+        && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() >= 20
+        && request.resource.data.keys().hasOnly([
+          'uid', 'name', 'email', 'bio', 'portfolioUrl', 'status',
+          'rejectionReason', 'reviewedAt', 'reviewedBy', 'createdAt', 'updatedAt'
+        ]);
+      allow update: if (
+        isActiveUser()
+        && request.auth.uid == uid
+        && resource.data.status == 'rejected'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.uid == uid
+      ) || (
+        isAdmin()
+        && request.resource.data.status in ['approved', 'rejected']
+        && request.resource.data.reviewedBy == request.auth.uid
+      );
+      allow delete: if false;
+    }
+
+    match /books/{bookId} {
+      allow read: if resource.data.status == 'approved'
+        || (isSignedIn() && resource.data.authorId == request.auth.uid)
+        || isAdmin();
+      allow create: if isAuthor()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.featured == false
+        && request.resource.data.price is number
+        && request.resource.data.price >= 0
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 20;
+      allow update: if (
+        isAuthor()
+        && resource.data.authorId == request.auth.uid
+        && request.resource.data.authorId == resource.data.authorId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'title', 'description', 'category', 'price', 'status', 'rejectionReason', 'updatedAt'
+        ])
+        && (
+          request.resource.data.status == resource.data.status
+          || (resource.data.status == 'rejected' && request.resource.data.status == 'pending')
+        )
+        && request.resource.data.price >= 0
+      ) || (
+        isAdmin()
+        && request.resource.data.status in ['approved', 'rejected', 'pending']
+        && request.resource.data.reviewedBy == request.auth.uid
+      );
+      allow delete: if (
+        isAuthor()
+        && resource.data.authorId == request.auth.uid
+        && resource.data.status != 'approved'
+      ) || isAdmin();
+    }
+
+    match /categories/{catId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isActiveUser()
+        && reviewId == (request.resource.data.bookId + '_' + request.auth.uid)
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() >= 5
+        && exists(/databases/$(database)/documents/books/$(request.resource.data.bookId))
+        && get(/databases/$(database)/documents/books/$(request.resource.data.bookId)).data.status == 'approved'
+        && get(/databases/$(database)/documents/books/$(request.resource.data.bookId)).data.authorId != request.auth.uid
+        && (
+          !exists(/databases/$(database)/documents/settings/platform)
+          || get(/databases/$(database)/documents/settings/platform).data.requirePurchaseForReview != true
+          || exists(/databases/$(database)/documents/purchases/$(request.resource.data.bookId + '_' + request.auth.uid))
+        );
+      allow update: if isActiveUser()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rating', 'comment', 'updatedAt'])
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() >= 5;
+      allow delete: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+    }
+
+    match /favorites/{favId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isActiveUser()
+        && favId == (request.auth.uid + '_' + request.resource.data.bookId)
+        && request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow update: if false;
+    }
+
+    // Confirmed purchases are written ONLY by a trusted backend / payment webhook via Admin SDK.
+    match /purchases/{purchaseId} {
+      allow read: if isSignedIn()
+        && (
+          resource.data.buyerId == request.auth.uid
+          || resource.data.authorId == request.auth.uid
+          || isAdmin()
+        );
+      allow write: if false;
+    }
+
+    match /reports/{reportId} {
+      allow create: if isActiveUser()
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 3;
+      allow read: if (isSignedIn() && resource.data.reporterId == request.auth.uid) || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    match /settings/{docId} {
+      allow read: if docId == 'platform' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /contactMessages/{msgId} {
+      allow create: if request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.email is string
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 10
+        && request.resource.data.status == 'open';
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MOGEN Books — Think Beyond. Create More.</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="page-main">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-box">
+          <div>
+            <span class="hero-kicker" data-i18n="heroKicker">منصة عالمية للنشر الإلكتروني • USD</span>
+            <h1 data-i18n="heroTitle">اكتشف كتبًا تصنع الفرق، وانشر إبداعك للعالم.</h1>
+            <p data-i18n="heroSubtitle">منصة MOGEN Books تجمع القراء الباحثين عن المعرفة والمؤلفين الطموحين في مساحة رقمية آمنة وسريعة.</p>
+            <form id="hero-search-form" class="hero-search">
+              <input id="hero-search-input" class="input" type="search" data-i18n-placeholder="heroSearchPlaceholder" placeholder="ابحث بعنوان الكتاب أو اسم المؤلف..." />
+              <button type="submit" class="btn btn-primary" data-i18n="heroSearchBtn">ابحث الآن</button>
+            </form>
+            <div class="hero-cta-row">
+              <a href="./explore.html" class="btn btn-secondary" data-i18n="heroBrowseBtn">استكشف المكتبة</a>
+              <a href="./apply-author.html" class="btn btn-outline" data-i18n="heroAuthorBtn">انضم كمؤلف</a>
+            </div>
+          </div>
+
+          <aside class="hero-panel">
+            <div style="font-weight:800;font-size:1.05rem;">MOGEN Books — Think Beyond. Create More.</div>
+            <div class="hero-stat-row">
+              <div class="mini-stat">
+                <div class="mini-stat-label" data-i18n="statCurrency">العملة الأساسية</div>
+                <div class="mini-stat-value">USD ($)</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label" data-i18n="statSplit">حصة المؤلف</div>
+                <div class="mini-stat-value">80%</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label" data-i18n="statStorage">تخزين الملفات</div>
+                <div class="mini-stat-value" style="font-size:0.95rem;color:var(--warning);" data-i18n="statPendingSetup">قيد التجهيز</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label" data-i18n="statPayments">بوابة الدفع</div>
+                <div class="mini-stat-value" style="font-size:0.95rem;color:var(--warning);" data-i18n="statPendingSetup">قيد التجهيز</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="secCategories">التصنيفات</h2>
+            <p class="section-subtitle" data-i18n="secCategoriesSub">تصفح الكتب حسب المجال</p>
+          </div>
+          <a href="./explore.html" class="btn btn-sm btn-outline" data-i18n="navExplore">استكشف الكتب</a>
+        </div>
+        <div id="home-categories"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="secLatest">أحدث الكتب المعتمدة</h2>
+            <p class="section-subtitle" data-i18n="secLatestSub">الكتب المنشورة فعليًا بعد مراجعة الإدارة</p>
+          </div>
+          <a href="./explore.html" class="btn btn-sm btn-outline" data-i18n="navExplore">استكشف الكتب</a>
+        </div>
+        <div id="home-latest-books"><div class="loading-box"><span class="spinner"></span><span data-i18n="loading">جاري التحميل...</span></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="secFeatured">كتب مختارة</h2>
+            <p class="section-subtitle" data-i18n="secFeaturedSub">أعلى الكتب تقييمًا أو اختيارات المنصة</p>
+          </div>
+        </div>
+        <div id="home-featured-books"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="secTopSelling">الأكثر قراءة ومبيعًا</h2>
+            <p class="section-subtitle" data-i18n="secTopSellingSub">يعتمد الترتيب على المبيعات الفعلية المؤكدة فقط</p>
+          </div>
+        </div>
+        <div id="home-top-selling"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="secAuthors">مؤلفون مميزون</h2>
+            <p class="section-subtitle" data-i18n="secAuthorsSub">كتّاب منشورون على MOGEN Books</p>
+          </div>
+          <a href="./author.html" class="btn btn-sm btn-outline" data-i18n="navAuthors">المؤلفون</a>
+        </div>
+        <div id="home-authors"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="card-elevated" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0 0 8px;" data-i18n="ctaAuthorTitle">هل لديك كتاب إلكتروني جاهز للنشر؟</h2>
+            <p style="margin:0;color:var(--text-secondary);" data-i18n="ctaAuthorDesc">قدّم طلبك للحصول على حساب مؤلف، واحصل على 80% من صافي قيمة كل عملية بيع عند تفعيل الدفع الحقيقي.</p>
+          </div>
+          <a href="./apply-author.html" class="btn btn-primary btn-lg" data-i18n="ctaAuthorBtn">قدّم كمؤلف الآن</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="./js/pages/index.js"></script>
+</body>
+</html>
