@@ -1,19 +1,14 @@
 /**
  * MOGEN Books — Firebase & Platform Configuration
- *
- * IMPORTANT:
- * Create a brand-new Firebase project in Firebase Console (https://console.firebase.google.com)
- * and paste its Web App configuration below. Do NOT reuse keys from any older project,
- * and NEVER place Service Account JSON or private API secrets in client files.
  */
 
 export const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyAzEsgwlensctjJ7wFwEFW2gJFBCM4A1NM",
+  authDomain: "mogen-books-new.firebaseapp.com",
+  projectId: "mogen-books-new",
+  storageBucket: "mogen-books-new.firebasestorage.app",
+  messagingSenderId: "210480887870",
+  appId: "1:210480887870:web:4a5cdaab4c08227f19796f"
 };
 
 export const PLATFORM_DEFAULTS = {
@@ -24,11 +19,6 @@ export const PLATFORM_DEFAULTS = {
   authorSharePercent: 80
 };
 
-/**
- * File storage configuration.
- * Keep enabled: false until a real storage service (e.g., Firebase Storage on Blaze plan
- * or another configured object storage provider) is provisioned and verified.
- */
 export const STORAGE_CONFIG = {
   enabled: false,
   provider: "unconfigured",
@@ -38,11 +28,6 @@ export const STORAGE_CONFIG = {
   allowedPdfTypes: ["application/pdf"]
 };
 
-/**
- * Payment gateway configuration.
- * Keep enabled: false until a real payment provider + server-side webhook verification
- * are integrated and tested.
- */
 export const PAYMENT_CONFIG = {
   enabled: false,
   provider: "unconfigured",
@@ -58,4 +43,4 @@ export function isFirebaseConfigured() {
     !String(apiKey).startsWith("REPLACE_") &&
     !String(projectId).startsWith("REPLACE_")
   );
-}
+    }
